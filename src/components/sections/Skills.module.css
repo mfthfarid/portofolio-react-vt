@@ -1,0 +1,582 @@
+/* Skills Section */
+.skills {
+  min-height: 100vh;
+  padding: 6rem 0;
+  background: linear-gradient(135deg, #2d3748 0%, #4a5568 100%);
+  position: relative;
+  overflow: hidden;
+  color: white;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  position: relative;
+  z-index: 2;
+}
+
+/* Section Header */
+.sectionHeader {
+  text-align: center;
+  margin-bottom: 4rem;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.8s ease;
+}
+
+.visible .sectionHeader {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.sectionLabel {
+  display: inline-block;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: #ffd89b;
+  background: rgba(255, 216, 155, 0.1);
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  margin-bottom: 1rem;
+}
+
+.sectionTitle {
+  font-size: clamp(2.5rem, 5vw, 3.5rem);
+  font-weight: 700;
+  color: #ffffff;
+  margin: 1rem 0;
+  letter-spacing: -0.02em;
+}
+
+.sectionDivider {
+  width: 80px;
+  height: 4px;
+  background: linear-gradient(135deg, #ffd89b 0%, #19547b 100%);
+  margin: 0 auto 1rem;
+  border-radius: 2px;
+}
+
+.sectionDescription {
+  font-size: 1.1rem;
+  color: rgba(255, 255, 255, 0.8);
+  max-width: 600px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+/* Skills Content */
+.skillsContent {
+  margin-bottom: 4rem;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.8s ease 0.2s;
+}
+
+.visible .skillsContent {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Category Navigation */
+.categoryNav {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-bottom: 3rem;
+  flex-wrap: wrap;
+}
+
+.categoryBtn {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1rem 1.5rem;
+  background: rgba(255, 255, 255, 0.1);
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  border-radius: 50px;
+  color: rgba(255, 255, 255, 0.8);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.categoryBtn:hover {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: rgba(255, 255, 255, 0.3);
+  transform: translateY(-2px);
+}
+
+.categoryBtn.active {
+  background: linear-gradient(135deg, #ffd89b 0%, #19547b 100%);
+  border-color: transparent;
+  color: white;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(255, 216, 155, 0.3);
+}
+
+.categoryIcon {
+  font-size: 1.2rem;
+}
+
+.categoryTitle {
+  font-weight: 500;
+}
+
+/* Skills Grid */
+.skillsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.skillCard {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 16px;
+  padding: 1.5rem;
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  transition: all 0.3s ease;
+  opacity: 0;
+  transform: translateY(30px);
+  animation: skillCardSlideIn 0.6s ease forwards;
+}
+
+.visible .skillCard {
+  animation-play-state: running;
+}
+
+@keyframes skillCardSlideIn {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.skillCard:hover {
+  background: rgba(255, 255, 255, 0.15);
+  transform: translateY(-5px);
+  border-color: rgba(255, 255, 155, 0.3);
+}
+
+.skillIcon {
+  font-size: 2.5rem;
+  flex-shrink: 0;
+  margin-top: 0.25rem;
+}
+
+.skillInfo {
+  flex: 1;
+  min-width: 0;
+}
+
+.skillHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+
+.skillName {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #ffffff;
+  margin: 0;
+}
+
+.skillLevel {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #ffd89b;
+  background: rgba(255, 216, 155, 0.2);
+  padding: 0.25rem 0.5rem;
+  border-radius: 12px;
+}
+
+.skillDescription {
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.7);
+  margin: 0 0 1rem 0;
+  line-height: 1.5;
+}
+
+.skillBar {
+  height: 6px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 3px;
+  overflow: hidden;
+  margin-top: 0.5rem;
+}
+
+.skillProgress {
+  height: 100%;
+  background: linear-gradient(135deg, #ffd89b 0%, #19547b 100%);
+  border-radius: 3px;
+  width: 0;
+  animation: fillSkillBar 1.5s ease forwards;
+  transition: width 0.8s ease;
+}
+
+.visible .skillProgress {
+  animation-play-state: running;
+}
+
+@keyframes fillSkillBar {
+  to {
+    width: var(--skill-width);
+  }
+}
+
+/* Certifications Section */
+.certificationsSection {
+  margin: 4rem 0;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.8s ease 0.4s;
+}
+
+.visible .certificationsSection {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.certificationsTitle {
+  text-align: center;
+  font-size: 2rem;
+  font-weight: 600;
+  color: #ffffff;
+  margin-bottom: 2rem;
+}
+
+.certificationsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+.certCard {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 16px;
+  padding: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  position: relative;
+  transition: all 0.3s ease;
+  opacity: 0;
+  transform: scale(0.9);
+  animation: certCardPop 0.6s ease forwards;
+}
+
+.visible .certCard {
+  animation-play-state: running;
+}
+
+@keyframes certCardPop {
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.certCard:hover {
+  background: rgba(255, 255, 255, 0.15);
+  transform: translateY(-3px) scale(1.02);
+  border-color: rgba(255, 216, 155, 0.3);
+}
+
+.certIcon {
+  font-size: 2rem;
+  background: rgba(255, 216, 155, 0.2);
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.certInfo {
+  flex: 1;
+  min-width: 0;
+}
+
+.certName {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #ffffff;
+  margin: 0 0 0.25rem 0;
+  line-height: 1.3;
+}
+
+.certIssuer {
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.7);
+  margin: 0;
+}
+
+.certYear {
+  font-size: 0.8rem;
+  color: #ffd89b;
+  font-weight: 500;
+}
+
+.certBadge {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  width: 25px;
+  height: 25px;
+  background: linear-gradient(135deg, #ffd89b 0%, #19547b 100%);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 0.8rem;
+}
+
+.certBadge svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* Skills Summary */
+.skillsSummary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+  margin-top: 4rem;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.8s ease 0.6s;
+}
+
+.visible .skillsSummary {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.summaryCard {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 16px;
+  padding: 2rem;
+  text-align: center;
+  transition: all 0.3s ease;
+}
+
+.summaryCard:hover {
+  background: rgba(255, 255, 255, 0.15);
+  transform: translateY(-5px);
+  border-color: rgba(255, 216, 155, 0.3);
+}
+
+.summaryIcon {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+}
+
+.summaryContent h4 {
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: #ffffff;
+  margin: 0 0 0.75rem 0;
+}
+
+.summaryContent p {
+  font-size: 1rem;
+  color: rgba(255, 255, 255, 0.7);
+  margin: 0;
+  line-height: 1.6;
+}
+
+/* Background Elements */
+.bgElements {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.bgCircle1,
+.bgCircle2 {
+  position: absolute;
+  background: rgba(255, 216, 155, 0.05);
+  border-radius: 50%;
+  animation: floatBg 10s ease-in-out infinite;
+}
+
+.bgCircle1 {
+  width: 400px;
+  height: 400px;
+  top: 10%;
+  right: -200px;
+  animation-delay: 0s;
+}
+
+.bgCircle2 {
+  width: 300px;
+  height: 300px;
+  bottom: 15%;
+  left: -150px;
+  animation-delay: 3s;
+}
+
+.bgWave {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 100px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 216, 155, 0.1),
+    transparent
+  );
+  transform: translateX(-100%);
+  animation: waveMove 8s ease-in-out infinite;
+}
+
+@keyframes floatBg {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-30px) rotate(180deg);
+  }
+}
+
+@keyframes waveMove {
+  0% {
+    transform: translateX(-100%);
+  }
+  50% {
+    transform: translateX(100%);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .skills {
+    padding: 4rem 0;
+  }
+
+  .container {
+    padding: 0 1rem;
+  }
+
+  .categoryNav {
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .categoryBtn {
+    width: 100%;
+    max-width: 300px;
+    justify-content: center;
+  }
+
+  .skillsGrid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .skillCard {
+    padding: 1.25rem;
+    flex-direction: column;
+    text-align: center;
+    gap: 0.75rem;
+  }
+
+  .skillHeader {
+    justify-content: center;
+    gap: 1rem;
+  }
+
+  .certificationsGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .certCard {
+    flex-direction: column;
+    text-align: center;
+    padding: 2rem 1.5rem;
+  }
+
+  .skillsSummary {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .bgCircle1,
+  .bgCircle2,
+  .bgWave {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .sectionTitle {
+    font-size: 2rem;
+  }
+
+  .skillCard {
+    padding: 1rem;
+  }
+
+  .summaryCard {
+    padding: 1.5rem;
+  }
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  .bgCircle1,
+  .bgCircle2,
+  .bgWave {
+    animation: none;
+  }
+
+  .sectionHeader,
+  .skillsContent,
+  .certificationsSection,
+  .skillsSummary {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .skillCard,
+  .certCard {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+
+  .skillProgress {
+    width: var(--skill-width);
+    animation: none;
+  }
+}
