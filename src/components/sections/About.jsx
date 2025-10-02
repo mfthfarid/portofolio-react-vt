@@ -23,12 +23,14 @@ function About() {
   }, []);
 
   const skills = [
-    { name: "React", level: 90, icon: "⚛️" },
-    { name: "JavaScript", level: 85, icon: "📜" },
-    { name: "CSS/Sass", level: 88, icon: "🎨" },
+    { name: "Laravel", level: 85, icon: "🔺" },
+    { name: "Flutter", level: 80, icon: "💙" },
+    { name: "React Native", level: 82, icon: "⚛️" },
+    { name: "React + Vite", level: 85, icon: "⚡" },
     { name: "Node.js", level: 80, icon: "🟢" },
-    { name: "TypeScript", level: 75, icon: "📘" },
-    { name: "Next.js", level: 82, icon: "▲" },
+    { name: "MySQL", level: 83, icon: "🗄️" },
+    { name: "WordPress", level: 78, icon: "📰" },
+    { name: "HTML & CSS", level: 90, icon: "🎨" },
   ];
 
   const stats = [
@@ -131,6 +133,7 @@ function About() {
               <div className={styles.profileImage}>
                 <div className={styles.profilePlaceholder}>
                   <svg viewBox="0 0 24 24" fill="currentColor">
+                    {/* <img src="../assets/img/powerrangers.png" alt="" /> */}
                     <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" />
                   </svg>
                 </div>

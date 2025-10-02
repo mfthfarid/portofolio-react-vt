@@ -1,5 +1,6 @@
 import React from "react";
 import styles from "./Hero.module.css";
+import { Contact } from "lucide-react";
 
 function Hero() {
   return (
@@ -21,18 +22,18 @@ function Hero() {
             <span className={styles.highlight}> Portfolio</span>
           </h1>
           <p className={styles.heroSubtitle}>
-            I'm a <span className={styles.typing}>Web Developer</span>
+            Saya <span className={styles.typing}> Developer</span>
           </p>
           <p className={styles.heroDescription}>
-            Crafting beautiful, responsive, and user-friendly web experiences
-            with modern technologies and creative solutions.
+            Menciptakan pengalaman web yang indah, responsif, dan ramah pengguna
+            dengan teknologi modern dan solusi kreatif.
           </p>
         </div>
 
         {/* Call-to-action buttons */}
         <div className={styles.heroActions}>
           <button className={styles.btnPrimary}>
-            View My Work
+            Lihat Tentang Saya
             <svg
               className={styles.btnIcon}
               viewBox="0 0 24 24"
@@ -46,8 +47,12 @@ function Hero() {
               />
             </svg>
           </button>
-          <button className={styles.btnSecondary}>
-            Contact Me
+          <button
+            className={styles.btnSecondary}
+            onClick={() => {
+              Contact;
+            }}>
+            Kontak Saya
             <svg
               className={styles.btnIcon}
               viewBox="0 0 24 24"

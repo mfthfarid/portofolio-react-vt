@@ -170,13 +170,13 @@ function Contact() {
       <div className={styles.container}>
         {/* Section Header */}
         <div className={styles.sectionHeader}>
-          <span className={styles.sectionLabel}>Get In Touch</span>
-          <h2 className={styles.sectionTitle}>Contact Me</h2>
+          {/* <span className={styles.sectionLabel}>Get In Touch</span> */}
+          <h2 className={styles.sectionTitle}>Kontak Saya</h2>
           <div className={styles.sectionDivider}></div>
           <p className={styles.sectionDescription}>
-            Have a project in mind or just want to chat? I'd love to hear from
+            {/* Have a project in mind or just want to chat? I'd love to hear from
             you. Let's discuss how we can work together to bring your ideas to
-            life.
+            life. */}
           </p>
         </div>
 
@@ -184,10 +184,10 @@ function Contact() {
           {/* Contact Form */}
           <div className={styles.contactForm}>
             <div className={styles.formHeader}>
-              <h3>Send me a message</h3>
+              <h3>Kirim saya pesan</h3>
               <p>
-                Fill out the form below and I'll get back to you as soon as
-                possible.
+                Isi formulir di bawah ini dan saya akan menghubungi Anda
+                sesegera mungkin.
               </p>
             </div>
 
@@ -195,7 +195,7 @@ function Contact() {
               <div className={styles.formRow}>
                 <div className={styles.formGroup}>
                   <label htmlFor="name" className={styles.label}>
-                    Full Name *
+                    Nama Lengkap *
                   </label>
                   <input
                     type="text"
@@ -205,12 +205,12 @@ function Contact() {
                     onChange={handleInputChange}
                     required
                     className={styles.input}
-                    placeholder="Your full name"
+                    placeholder="Nama Lengkap Anda"
                   />
                 </div>
                 <div className={styles.formGroup}>
                   <label htmlFor="email" className={styles.label}>
-                    Email Address *
+                    Alamat Email *
                   </label>
                   <input
                     type="email"
@@ -220,7 +220,7 @@ function Contact() {
                     onChange={handleInputChange}
                     required
                     className={styles.input}
-                    placeholder="your@email.com"
+                    placeholder="anda@email.com"
                   />
                 </div>
               </div>
@@ -228,7 +228,7 @@ function Contact() {
               <div className={styles.formRow}>
                 <div className={styles.formGroup}>
                   <label htmlFor="phone" className={styles.label}>
-                    Phone Number
+                    Nomer HP
                   </label>
                   <input
                     type="tel"
@@ -237,7 +237,7 @@ function Contact() {
                     value={formData.phone}
                     onChange={handleInputChange}
                     className={styles.input}
-                    placeholder="+62 812-3456-7890"
+                    placeholder="+62 812-****-****"
                   />
                 </div>
                 <div className={styles.formGroup}>
@@ -280,7 +280,7 @@ function Contact() {
 
               <div className={styles.formGroup}>
                 <label htmlFor="message" className={styles.label}>
-                  Message *
+                  Pesan *
                 </label>
                 <textarea
                   id="message"
@@ -290,7 +290,7 @@ function Contact() {
                   required
                   rows="6"
                   className={styles.textarea}
-                  placeholder="Tell me about your project or how I can help you..."></textarea>
+                  placeholder="Ceritakan tentang proyek Anda atau bagaimana saya dapat membantu Anda..."></textarea>
               </div>
 
               <button
@@ -302,11 +302,11 @@ function Contact() {
                 {isSubmitting ? (
                   <>
                     <div className={styles.spinner}></div>
-                    Sending...
+                    Mengirim...
                   </>
                 ) : (
                   <>
-                    <span>Send Message</span>
+                    <span>Kirim Pesan</span>
                     <svg
                       className={styles.sendIcon}
                       viewBox="0 0 24 24"
@@ -342,7 +342,7 @@ function Contact() {
           <div className={styles.contactSidebar}>
             {/* Contact Information */}
             <div className={styles.contactInfo}>
-              <h3>Contact Information</h3>
+              <h3>Informasi Kontak</h3>
               <div className={styles.infoList}>
                 {contactInfo.map((info, index) => (
                   <div
@@ -370,7 +370,7 @@ function Contact() {
 
             {/* Social Media */}
             <div className={styles.socialSection}>
-              <h3>Connect With Me</h3>
+              <h3>Sosial Media</h3>
               <div className={styles.socialGrid}>
                 {socialLinks.map((social, index) => (
                   <a
@@ -396,7 +396,7 @@ function Contact() {
             </div>
 
             {/* FAQ Section */}
-            <div className={styles.faqSection}>
+            {/* <div className={styles.faqSection}>
               <h3>Frequently Asked Questions</h3>
               <div className={styles.faqList}>
                 {faqs.map((faq, index) => (
@@ -422,12 +422,12 @@ function Contact() {
                   </details>
                 ))}
               </div>
-            </div>
+            </div> */}
           </div>
         </div>
 
         {/* Quick Action Buttons */}
-        <div className={styles.quickActions}>
+        {/* <div className={styles.quickActions}>
           <h3>Prefer a different way to connect?</h3>
           <div className={styles.actionButtons}>
             <a href="mailto:hello@johndoe.dev" className={styles.actionBtn}>
@@ -447,7 +447,7 @@ function Contact() {
               <span>Download CV</span>
             </a>
           </div>
-        </div>
+        </div> */}
       </div>
 
       {/* Background Elements */}

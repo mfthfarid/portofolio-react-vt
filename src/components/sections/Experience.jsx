@@ -25,56 +25,56 @@ function Experience() {
 
   const experiences = [
     {
-      title: "Senior Frontend Developer",
-      company: "Tech Innovation Co.",
-      period: "Jan 2023 - Present",
-      location: "Remote",
+      title: "Sistem Manajemen Anggota (Full Stack Development)",
+      company: "Biru Indonesia Creative",
+      period: "Agustus 2024 - Desember 2024",
+      location: "Malang, Indonesia",
       type: "Full-time",
       description:
-        "Leading frontend development for enterprise-level applications with React and TypeScript. Mentoring junior developers and implementing best practices for scalable web applications.",
+        "Mengembangkan dan memelihara sistem manajemen anggota berbasis full stack menggunakan Laravel. Bertanggung jawab atas logika sisi server sekaligus antarmuka pengguna agar integrasi berjalan lancar.",
       achievements: [
-        "Improved application performance by 40% through code optimization",
-        "Led migration from JavaScript to TypeScript across 15+ projects",
-        "Mentored 5 junior developers and conducted code reviews",
-        "Implemented automated testing that reduced bugs by 60%",
+        "Membangun panel anggota terintegrasi untuk mengelola data pengguna, role, dan izin akses",
+        "Mengoptimalkan query backend sehingga waktu respons berkurang hingga 35%",
+        "Mengimplementasikan sistem autentikasi dan otorisasi yang meningkatkan keamanan aplikasi",
+        "Merancang API untuk menghubungkan frontend dan backend secara efisien",
       ],
-      technologies: ["React", "TypeScript", "Next.js", "GraphQL", "AWS"],
+      technologies: ["Laravel", "MySQL"],
       icon: "💼",
     },
-    {
-      title: "Frontend Developer",
-      company: "Digital Solutions Ltd.",
-      period: "Jun 2021 - Dec 2022",
-      location: "Jakarta, Indonesia",
-      type: "Full-time",
-      description:
-        "Developed responsive web applications using modern frontend technologies. Collaborated with design team to implement pixel-perfect UI components and user experiences.",
-      achievements: [
-        "Built 20+ responsive web applications from scratch",
-        "Collaborated with UX/UI team to improve user satisfaction by 35%",
-        "Implemented real-time features using WebSocket technology",
-        "Reduced bundle size by 30% through optimization techniques",
-      ],
-      technologies: ["React", "JavaScript", "CSS3", "Node.js", "MongoDB"],
-      icon: "🚀",
-    },
-    {
-      title: "Junior Web Developer",
-      company: "StartupHub Indonesia",
-      period: "Mar 2020 - May 2021",
-      location: "Surabaya, Indonesia",
-      type: "Full-time",
-      description:
-        "Started my professional journey building websites and web applications. Gained experience in full-stack development and learned industry best practices.",
-      achievements: [
-        "Contributed to 10+ client projects with 100% on-time delivery",
-        "Learned and implemented modern web development practices",
-        "Created reusable component library used across projects",
-        "Achieved 95% client satisfaction rating",
-      ],
-      technologies: ["HTML5", "CSS3", "JavaScript", "PHP", "MySQL"],
-      icon: "🌱",
-    },
+    // {
+    //   title: "Frontend Developer",
+    //   company: "Digital Solutions Ltd.",
+    //   period: "Jun 2021 - Dec 2022",
+    //   location: "Jakarta, Indonesia",
+    //   type: "Full-time",
+    //   description:
+    //     "Developed responsive web applications using modern frontend technologies. Collaborated with design team to implement pixel-perfect UI components and user experiences.",
+    //   achievements: [
+    //     "Built 20+ responsive web applications from scratch",
+    //     "Collaborated with UX/UI team to improve user satisfaction by 35%",
+    //     "Implemented real-time features using WebSocket technology",
+    //     "Reduced bundle size by 30% through optimization techniques",
+    //   ],
+    //   technologies: ["React", "JavaScript", "CSS3", "Node.js", "MongoDB"],
+    //   icon: "🚀",
+    // },
+    // {
+    //   title: "Junior Web Developer",
+    //   company: "StartupHub Indonesia",
+    //   period: "Mar 2020 - May 2021",
+    //   location: "Surabaya, Indonesia",
+    //   type: "Full-time",
+    //   description:
+    //     "Started my professional journey building websites and web applications. Gained experience in full-stack development and learned industry best practices.",
+    //   achievements: [
+    //     "Contributed to 10+ client projects with 100% on-time delivery",
+    //     "Learned and implemented modern web development practices",
+    //     "Created reusable component library used across projects",
+    //     "Achieved 95% client satisfaction rating",
+    //   ],
+    //   technologies: ["HTML5", "CSS3", "JavaScript", "PHP", "MySQL"],
+    //   icon: "🌱",
+    // },
   ];
 
   const freelanceProjects = [
