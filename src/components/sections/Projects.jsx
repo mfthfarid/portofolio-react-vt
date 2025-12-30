@@ -262,40 +262,9 @@ function Projects() {
         // completion: "78%",
       },
       links: {
-        // live: "https://learning.example.com",
-        // demo: "https://demo.learning.example.com",
         github: "https://github.com/example",
       },
     },
-    // {
-    //   id: 9,
-    //   title: "Fitness Tracking App",
-    //   description:
-    //     "Personal fitness tracker with workout plans, nutrition tracking, and progress analytics for health enthusiasts.",
-    //   image: "💪",
-    //   category: "mobile",
-    //   tags: ["Flutter", "Firebase", "HealthKit", "Google Fit"],
-    //   client: "Fitness Brand",
-    //   duration: "4 months",
-    //   year: "2024",
-    //   status: "in-progress",
-    //   features: [
-    //     "Workout logging & plans",
-    //     "Nutrition tracking",
-    //     "Progress photos",
-    //     "Wearable integration",
-    //     "Social challenges",
-    //     "Personal trainer chat",
-    //   ],
-    //   metrics: {
-    //     users: "8K+",
-    //     workouts: "50K+",
-    //     retention: "85%",
-    //   },
-    //   links: {
-    //     demo: "https://demo.fitnessapp.com",
-    //   },
-    // },
   ];
 
   const categories = [
