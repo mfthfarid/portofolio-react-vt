@@ -46,7 +46,7 @@ function Hero() {
             className={styles.btnPrimary}
             onClick={() => scrollToSection("projects")} // Panggil fungsi scroll
           >
-            Lihat Projek Saya
+            Lihat Proyek Saya
             <svg
               className={styles.btnIcon}
               viewBox="0 0 24 24"

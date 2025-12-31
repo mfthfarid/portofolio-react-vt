@@ -82,9 +82,9 @@ function Contact() {
     },
     {
       icon: "📍",
-      title: "Location",
-      value: "Jember, Jawa Timur, Indonesia",
-      link: "https://maps.google.com",
+      title: "Lokasi",
+      value: "Probolinggo, Jawa Timur, Indonesia",
+      link: "https://maps.app.goo.gl/36Q6ZRJQmqarPpRe8",
       description: "Bersedia untuk bekerja jarak jauh",
     },
     // {

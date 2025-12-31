@@ -26,7 +26,7 @@ function Navbar() {
 
   return (
     <nav className={styles.navbar}>
-      <h1>My Portfolio</h1>
+      <h1></h1>
       <ul>
         <li>
           <a
@@ -67,7 +67,7 @@ function Navbar() {
           <a
             href="#projects"
             className={activeSection === "projects" ? styles.active : ""}>
-            Projek
+            Proyek
           </a>
         </li>
         <li>

@@ -252,7 +252,7 @@ function Projects() {
   ];
 
   const categories = [
-    { id: "all", name: "All Projects", icon: "📁" },
+    { id: "all", name: "Semua", icon: "📁" },
     { id: "web", name: "Web Apps", icon: "🌐" },
     { id: "mobile", name: "Mobile Apps", icon: "📱" },
   ];
@@ -276,13 +276,13 @@ function Projects() {
       <div className={styles.container}>
         {/* Section Header */}
         <div className={styles.sectionHeader}>
-          <span className={styles.sectionLabel}>Portfolio Showcase</span>
-          <h2 className={styles.sectionTitle}>Projek Saya</h2>
+          {/* <span className={styles.sectionLabel}>Portfolio Showcase</span> */}
+          <h2 className={styles.sectionTitle}>Proyek Saya</h2>
           <div className={styles.sectionDivider}></div>
           <p className={styles.sectionDescription}>
             Kumpulan karya dan proyek terbaru saya. Setiap proyek menampilkan
             beragam keahlian dan teknologi yang telah saya gunakan untuk
-            menghasilkan hasil yang luar biasa.
+            menghasilkan hasil yang bermanfaat.
           </p>
         </div>
 
@@ -320,7 +320,7 @@ function Projects() {
             </svg>
             <input
               type="text"
-              placeholder="Search projects, technologies..."
+              placeholder="Cari proyek..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               className={styles.searchInput}
@@ -391,7 +391,7 @@ function Projects() {
                         styles[project.status]
                       }`}>
                       {project.status === "completed"
-                        ? "✓ Completed"
+                        ? "✓ Selesai"
                         : "⏳ In Progress"}
                     </span>
                   </div>
@@ -528,13 +528,13 @@ function Projects() {
         <div className={styles.projectStats}>
           <div className={styles.statCard}>
             <div className={styles.statNumber}>{projects.length}</div>
-            <div className={styles.statLabel}>Total Projects</div>
+            <div className={styles.statLabel}>Total Proyek</div>
           </div>
           <div className={styles.statCard}>
             <div className={styles.statNumber}>
               {projects.filter((p) => p.status === "completed").length}
             </div>
-            <div className={styles.statLabel}>Completed</div>
+            <div className={styles.statLabel}>Selesai</div>
           </div>
           <div className={styles.statCard}>
             <div className={styles.statNumber}>
