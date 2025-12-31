@@ -35,34 +35,34 @@ function Navbar() {
             Home
           </a>
         </li>
-        <li>
+        {/* <li>
           <a
             href="#about"
             className={activeSection === "about" ? styles.active : ""}>
             Tentang
           </a>
-        </li>
-        <li>
+        </li> */}
+        {/* <li>
           <a
             href="#skills"
             className={activeSection === "skills" ? styles.active : ""}>
             Skills
           </a>
-        </li>
-        <li>
+        </li> */}
+        {/* <li>
           <a
             href="#experience"
             className={activeSection === "experience" ? styles.active : ""}>
             Pengalaman
           </a>
-        </li>
-        <li>
+        </li> */}
+        {/* <li>
           <a
             href="#education"
             className={activeSection === "education" ? styles.active : ""}>
             Pendidikan
           </a>
-        </li>
+        </li> */}
         <li>
           <a
             href="#projects"

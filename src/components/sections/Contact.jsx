@@ -69,75 +69,75 @@ function Contact() {
     {
       icon: "📧",
       title: "Email",
-      value: "hello@johndoe.dev",
-      link: "mailto:hello@johndoe.dev",
-      description: "Send me an email anytime",
+      value: "miftahfarid1805@gmail.com",
+      link: "mailto:miftahfarid1805@gmail.com",
+      description: "Kirim saya email kapanpun",
     },
     {
       icon: "📱",
-      title: "Phone",
-      value: "+62 812-3456-7890",
-      link: "tel:+6281234567890",
-      description: "Call me for urgent matters",
+      title: "WhatsApp",
+      value: "+62 823-3493-5450",
+      link: "whatsapp:+6282334935450",
+      description: "Kirim saya pesan kapanpun",
     },
     {
       icon: "📍",
       title: "Location",
-      value: "Jember, East Java, Indonesia",
+      value: "Jember, Jawa Timur, Indonesia",
       link: "https://maps.google.com",
-      description: "Available for remote work",
+      description: "Bersedia untuk bekerja jarak jauh",
     },
-    {
-      icon: "💬",
-      title: "Response Time",
-      value: "< 24 hours",
-      description: "I reply to all messages quickly",
-    },
+    // {
+    //   icon: "💬",
+    //   title: "Response Time",
+    //   value: "< 24 hours",
+    //   description: "I reply to all messages quickly",
+    // },
   ];
 
   const socialLinks = [
     {
       name: "LinkedIn",
       icon: "💼",
-      url: "https://linkedin.com/in/johndoe",
+      url: "https://www.linkedin.com/in/miftah-farid-gunawan/",
       color: "#0077B5",
       description: "Professional network",
     },
     {
       name: "GitHub",
       icon: "💻",
-      url: "https://github.com/johndoe",
+      url: "https://github.com/mfthfarid",
       color: "#333",
       description: "Code repositories",
     },
-    {
-      name: "Twitter",
-      icon: "🐦",
-      url: "https://twitter.com/johndoe",
-      color: "#1DA1F2",
-      description: "Latest updates",
-    },
-    {
-      name: "Instagram",
-      icon: "📸",
-      url: "https://instagram.com/johndoe",
-      color: "#E4405F",
-      description: "Behind the scenes",
-    },
-    {
-      name: "WhatsApp",
-      icon: "💚",
-      url: "https://wa.me/6281234567890",
-      color: "#25D366",
-      description: "Quick chat",
-    },
-    {
-      name: "Telegram",
-      icon: "✈️",
-      url: "https://t.me/johndoe",
-      color: "#0088CC",
-      description: "Instant messaging",
-    },
+    // {
+    //   name: "Twitter",
+    //   icon: "🐦",
+    //   url: "https://twitter.com/johndoe",
+    //   color: "#1DA1F2",
+    //   description: "Latest updates",
+    // },
+    // {
+    //   name: "Instagram",
+    //   icon: "📸",
+    //   url: "https://instagram.com/johndoe",
+    //   color: "#E4405F",
+    //   description: "Behind the scenes",
+    // },
+    // {
+    //   name: "WhatsApp",
+    //   icon: "💚",
+    //   url: "https://wa.me/6281234567890",
+    //   color: "#25D366",
+    //   description: "Quick chat",
+    // },
+    // {
+    //   name: "Telegram",
+    //   icon: "✈️",
+    //   url: "https://t.me/johndoe",
+    //   color: "#0088CC",
+    //   description: "Instant messaging",
+    // },
   ];
 
   const faqs = [
@@ -182,7 +182,7 @@ function Contact() {
 
         <div className={styles.contactContent}>
           {/* Contact Form */}
-          <div className={styles.contactForm}>
+          {/* <div className={styles.contactForm}>
             <div className={styles.formHeader}>
               <h3>Kirim saya pesan</h3>
               <p>
@@ -336,14 +336,14 @@ function Contact() {
                 </div>
               )}
             </form>
-          </div>
+          </div> */}
 
           {/* Contact Info & Social */}
           <div className={styles.contactSidebar}>
             {/* Contact Information */}
             <div className={styles.contactInfo}>
               <h3>Informasi Kontak</h3>
-              <div className={styles.infoList}>
+              <div className={styles.socialGrid}>
                 {contactInfo.map((info, index) => (
                   <div
                     key={index}
@@ -364,33 +364,6 @@ function Contact() {
                       </p>
                     </div>
                   </div>
-                ))}
-              </div>
-            </div>
-
-            {/* Social Media */}
-            <div className={styles.socialSection}>
-              <h3>Sosial Media</h3>
-              <div className={styles.socialGrid}>
-                {socialLinks.map((social, index) => (
-                  <a
-                    key={index}
-                    href={social.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={styles.socialCard}
-                    style={{
-                      animationDelay: `${index * 0.1}s`,
-                      "--social-color": social.color,
-                    }}>
-                    <div className={styles.socialIcon}>{social.icon}</div>
-                    <div className={styles.socialInfo}>
-                      <span className={styles.socialName}>{social.name}</span>
-                      <span className={styles.socialDesc}>
-                        {social.description}
-                      </span>
-                    </div>
-                  </a>
                 ))}
               </div>
             </div>
@@ -423,6 +396,32 @@ function Contact() {
                 ))}
               </div>
             </div> */}
+          </div>
+          {/* Social Media */}
+          <div className={styles.socialSection}>
+            <h3>Sosial Media</h3>
+            <div className={styles.socialGrid}>
+              {socialLinks.map((social, index) => (
+                <a
+                  key={index}
+                  href={social.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={styles.socialCard}
+                  style={{
+                    animationDelay: `${index * 0.1}s`,
+                    "--social-color": social.color,
+                  }}>
+                  <div className={styles.socialIcon}>{social.icon}</div>
+                  <div className={styles.socialInfo}>
+                    <span className={styles.socialName}>{social.name}</span>
+                    <span className={styles.socialDesc}>
+                      {social.description}
+                    </span>
+                  </div>
+                </a>
+              ))}
+            </div>
           </div>
         </div>
 

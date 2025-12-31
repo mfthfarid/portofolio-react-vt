@@ -148,7 +148,8 @@
 }
 
 .highlight {
-  background: linear-gradient(135deg, #ffd89b 0%, #19547b 100%);
+  background: #ffd89b;
+  /* background: linear-gradient(135deg, #ffd89b 0%, #19547b 150%); */
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -201,7 +202,7 @@
   margin: 0;
   letter-spacing: 0.02em;
   line-height: 1.6;
-  max-width: 600px;
+  max-width: 1000px;
   margin: 0 auto;
 
   /* Animation */

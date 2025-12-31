@@ -3,6 +3,13 @@ import styles from "./Hero.module.css";
 import { Contact } from "lucide-react";
 
 function Hero() {
+  const scrollToSection = (id) => {
+    const element = document.getElementById(id);
+    if (element) {
+      element.scrollIntoView({ behavior: "smooth" });
+    }
+  };
+
   return (
     <section id="hero" className={styles.hero}>
       {/* Floating particles background */}
@@ -18,43 +25,28 @@ function Hero() {
       <div className={styles.heroContent}>
         <div className={styles.heroText}>
           <h1 className={styles.heroTitle}>
-            Welcome to My
-            <span className={styles.highlight}> Portfolio</span>
+            Halo, saya
+            <br></br>
+            <span className={styles.highlight}>Miftah Farid Gunawan</span>
           </h1>
-          <p className={styles.heroSubtitle}>
-            Saya <span className={styles.typing}> Developer</span>
-          </p>
+          {/* <p className={styles.heroSubtitle}>
+            Seorang <span className={styles.typing}> Software Developer</span>
+          </p> */}
           <p className={styles.heroDescription}>
-            Menciptakan pengalaman web yang indah, responsif, dan ramah pengguna
-            dengan teknologi modern dan solusi kreatif.
+            Seorang software developer yang memiliki minat dalam pengembangan
+            aplikasi web dan mobile, serta terbiasa mengerjakan sistem yang
+            terstruktur, responsif, dan mudah dikembangkan.
           </p>
         </div>
 
         {/* Call-to-action buttons */}
         <div className={styles.heroActions}>
-          <button className={styles.btnPrimary}>
-            Lihat Tentang Saya
-            <a href="#about">
-              <svg
-                className={styles.btnIcon}
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor">
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth="2"
-                  d="M19 14l-7 7m0 0l-7-7m7 7V3"
-                />
-              </svg>
-            </a>
-          </button>
+          {/* Tombol "Lihat Tentang Saya" */}
           <button
-            className={styles.btnSecondary}
-            onClick={() => {
-              Contact;
-            }}>
-            Kontak Saya
+            className={styles.btnPrimary}
+            onClick={() => scrollToSection("projects")} // Panggil fungsi scroll
+          >
+            Lihat Projek Saya
             <svg
               className={styles.btnIcon}
               viewBox="0 0 24 24"
@@ -64,14 +56,24 @@ function Hero() {
                 strokeLinecap="round"
                 strokeLinejoin="round"
                 strokeWidth="2"
-                d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"
+                d="M19 14l-7 7m0 0l-7-7m7 7V3"
               />
             </svg>
+          </button>
+
+          {/* Tombol "Kontak Saya" */}
+          <button
+            className={styles.btnSecondary}
+            onClick={() => scrollToSection("contact")} // Panggil fungsi scroll
+          >
+            Kontak Saya
+            <Contact className={styles.btnIcon} />{" "}
+            {/* Gunakan ikon lucide dengan benar */}
           </button>
         </div>
 
         {/* Social links */}
-        <div className={styles.socialLinks}>
+        {/* <div className={styles.socialLinks}>
           <a
             href="https://github.com/mfthfarid"
             target="_blank"
@@ -101,7 +103,7 @@ function Hero() {
               />
             </svg>
           </a>
-        </div>
+        </div> */}
       </div>
 
       {/* Scroll indicator */}

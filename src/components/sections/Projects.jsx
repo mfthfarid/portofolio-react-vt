@@ -1,10 +1,33 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import styles from "./Projects.module.css";
+
+// import gambar
+import tokoFardaImg from "../../assets/img/toko-farda.png";
+import koperasiAnnisaImg from "../../assets/img/koperasi-annisa.png";
+import kaspinImg from "../../assets/img/kaspin.png";
+import growthly from "../../assets/img/growthly.png";
 
 function Projects() {
   const [isVisible, setIsVisible] = useState(false);
   const [activeFilter, setActiveFilter] = useState("all");
   const [searchQuery, setSearchQuery] = useState("");
+  const [selectedProject, setSelectedProject] = useState(null);
+  const [isZoomed, setIsZoomed] = useState(false);
+  const imageRef = useRef(null);
+
+  const handleClick = (e) => {
+    if (!imageRef.current) return;
+
+    const rect = imageRef.current.getBoundingClientRect();
+    const offsetX = e.clientX - rect.left;
+    const offsetY = e.clientY - rect.top;
+
+    const xPercent = (offsetX / rect.width) * 100;
+    const yPercent = (offsetY / rect.height) * 100;
+
+    imageRef.current.style.transformOrigin = `${xPercent}% ${yPercent}%`;
+    setIsZoomed(!isZoomed);
+  };
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -24,15 +47,36 @@ function Projects() {
     return () => observer.disconnect();
   }, []);
 
+  // Close modal when clicking outside or pressing Escape
+  useEffect(() => {
+    const handleEscape = (e) => {
+      if (e.key === "Escape") setSelectedProject(null);
+    };
+
+    if (selectedProject) {
+      document.addEventListener("keydown", handleEscape);
+      document.body.style.overflow = "hidden";
+
+      return () => {
+        document.removeEventListener("keydown", handleEscape);
+        document.body.style.overflow = "unset";
+      };
+    }
+
+    if (!selectedProject) {
+      setIsZoomed(false);
+    }
+  }, [selectedProject]);
+
   const projects = [
     {
       id: 1,
       title: "Sistem Informasi Kasir Toko Klontong",
       description:
-        "Platform belanja online berfitur lengkap dengan integrasi pembayaran, dasbor admin, dan manajemen inventaris waktu nyata.",
-      image: "🛒",
+        "Platform kasir online berfitur lengkap dengan integrasi pembayaran, dasbor admin, dan implementasi Power BI.",
+      image: tokoFardaImg,
       category: "web",
-      tags: ["PHP", "MySQL"],
+      tags: ["PHP", "MySQL", "Power BI"],
       client: "Toko Farda.",
       duration: "4 bulan",
       year: "2023",
@@ -53,74 +97,14 @@ function Projects() {
         // live: "https://example.com",
         github: "https://github.com/example",
         // demo: "https://demo.example.com",
-      },
-    },
-    {
-      id: 2,
-      title: "Sistem Informasi Kasir Toko Klontong",
-      description:
-        "Platform belanja online berfitur lengkap dengan integrasi pembayaran, dasbor admin, dan manajemen inventaris waktu nyata.",
-      image: "🛒",
-      category: "mobile",
-      tags: ["PHP", "Flutter", "MySQL"],
-      client: "Toko Farda.",
-      duration: "4 bulan",
-      year: "2023",
-      status: "completed",
-      features: [
-        "Otentikasi & otorisasi pengguna",
-        "Katalog produk dengan pencarian & filter",
-        "Sistem keranjang belanja & pembayaran",
-        "Pelacakan & riwayat pesanan",
-        "Dasbor admin dengan analisis",
-      ],
-      metrics: {
-        // users: "10K+",
-        // sales: "$500K+",
-        // rating: "4.8/5",
-      },
-      links: {
-        // live: "https://example.com",
-        github: "https://github.com/example",
-        // demo: "https://demo.example.com",
-      },
-    },
-    {
-      id: 3,
-      title: "Si Kaspin",
-      description:
-        "Sistem Informasi Kasir Pintar untuk membantu penjual bahan baku bangunan.",
-      image: "🏠",
-      category: "web",
-      tags: ["Laravel", "MySQL"],
-      client: "Toko Bangunan",
-      duration: "4 bulan",
-      year: "2023",
-      status: "completed",
-      features: [
-        "Appointment scheduling",
-        "Video consultation",
-        "Prescription management",
-        "Health records access",
-        "Medication reminders",
-        "Insurance integration",
-      ],
-      metrics: {
-        // patients: "20K+",
-        // appointments: "100K+",
-        // rating: "4.9/5",
-      },
-      links: {
-        live: "https://healthapp.example.com",
-        github: "https://healthapp.example.com",
       },
     },
     {
       id: 4,
       title: "Si Kaspin",
       description:
-        "Sistem Informasi Kasir Pintar untuk membantu penjual bahan baku bangunan.",
-      image: "🏠",
+        "Sistem Informasi Kasir Pintar untuk membantu penjual bahan baku bangunan berbasis android.",
+      image: kaspinImg,
       category: "mobile",
       tags: ["Laravel", "Flutter", "MySQL"],
       client: "Toko Bangunan",
@@ -151,7 +135,7 @@ function Projects() {
       title: "Sistem Koperasi Digital",
       description:
         "Sistem pengelolaan internal dan pencatatan koperasi yang didesain untuk memudahkan pengelolaan koperasi.",
-      image: "📊",
+      image: koperasiAnnisaImg,
       category: "web",
       tags: ["Laravel", "MysQL"],
       client: "Koperasi An-Nisa",
@@ -176,78 +160,78 @@ function Projects() {
         // demo: "https://demo.portfoliobuilder.com",
       },
     },
-    {
-      id: 6,
-      title: "E-Presensi",
-      description:
-        "Sistem presensi yang memiliki fitur area yang bisa digunakan untuk presensi serta memiliki pengajuan izin.",
-      image: "📚",
-      category: "mobile",
-      tags: ["Flutter", "Firebase"],
-      client: "Dummy",
-      duration: "2 minggu",
-      year: "2024",
-      status: "completed",
-      features: [
-        "Restaurant & menu management",
-        "Real-time order tracking",
-        "Driver dispatch system",
-        "Multiple payment options",
-        "Rating & review system",
-        "Push notifications",
-      ],
-      metrics: {
-        // restaurants: "200+",
-        // orders: "10K+",
-        // drivers: "500+",
-      },
-      links: {
-        github: "https://github.com/example",
-        // demo: "https://demo.fooddelivery.com",
-      },
-    },
-    {
-      id: 7,
-      title: "Toko oleh-oleh Haji dan Umroh",
-      description:
-        "Manajemen toko online dengan fitur lengkap, integrasi pembayaran, dan manajemen inventaris.",
-      image: "📊",
-      category: "web",
-      tags: ["Laravel", "MySQL"],
-      client: "Tadharus Tours",
-      duration: "2 bulan",
-      year: "2025",
-      status: "in-progress",
-      features: [
-        "Multi-platform integration",
-        "Post scheduling & automation",
-        "Engagement analytics",
-        "Competitor tracking",
-        "Custom reports",
-        "Team collaboration",
-      ],
-      metrics: {
-        // accounts: "1K+",
-        // posts: "100K+",
-        // engagement: "+45%",
-      },
-      links: {
-        live: "https://thadarus.rahayu.it/",
-        // github: "https://github.com/example/socialdash",
-      },
-    },
+    // {
+    //   id: 6,
+    //   title: "E-Presensi",
+    //   description:
+    //     "Sistem presensi yang memiliki fitur area yang bisa digunakan untuk presensi serta memiliki pengajuan izin.",
+    //   image: "📚",
+    //   category: "mobile",
+    //   tags: ["Flutter", "Firebase"],
+    //   client: "Dummy",
+    //   duration: "2 minggu",
+    //   year: "2024",
+    //   status: "completed",
+    //   features: [
+    //     "Restaurant & menu management",
+    //     "Real-time order tracking",
+    //     "Driver dispatch system",
+    //     "Multiple payment options",
+    //     "Rating & review system",
+    //     "Push notifications",
+    //   ],
+    //   metrics: {
+    //     // restaurants: "200+",
+    //     // orders: "10K+",
+    //     // drivers: "500+",
+    //   },
+    //   links: {
+    //     github: "https://github.com/example",
+    //     // demo: "https://demo.fooddelivery.com",
+    //   },
+    // },
+    // {
+    //   id: 7,
+    //   title: "Toko oleh-oleh Haji dan Umroh",
+    //   description:
+    //     "Manajemen toko online dengan fitur lengkap, integrasi pembayaran, dan manajemen inventaris.",
+    //   image: "📊",
+    //   category: "web",
+    //   tags: ["Laravel", "MySQL"],
+    //   client: "Tadharus Tours",
+    //   duration: "2 bulan",
+    //   year: "2025",
+    //   status: "in-progress",
+    //   features: [
+    //     "Multi-platform integration",
+    //     "Post scheduling & automation",
+    //     "Engagement analytics",
+    //     "Competitor tracking",
+    //     "Custom reports",
+    //     "Team collaboration",
+    //   ],
+    //   metrics: {
+    //     // accounts: "1K+",
+    //     // posts: "100K+",
+    //     // engagement: "+45%",
+    //   },
+    //   links: {
+    //     live: "https://thadarus.rahayu.it/",
+    //     // github: "https://github.com/example/socialdash",
+    //   },
+    // },
     {
       id: 8,
       title: "Growthly",
       description:
         "Sistem monitoring kesehatan anak untuk mencegah stunting dan meningkatkan kesehatan anak.",
-      image: "🏥",
+      image: growthly,
       category: "mobile",
-      tags: ["React Native", "Golang"],
+      tags: ["React Native", "Node.js & Express"],
       client: "Posyandu",
-      duration: "1 bulan",
+      duration: "2 bulan",
       year: "2025",
-      status: "in-progress",
+      status: "completed",
       features: [
         "Video course hosting",
         "Interactive quizzes",
@@ -358,10 +342,49 @@ function Projects() {
               <div
                 key={project.id}
                 className={styles.projectCard}
-                style={{ animationDelay: `${index * 0.1}s` }}>
+                style={{ animationDelay: `${index * 0.1}s` }}
+                onClick={() => setSelectedProject(project)}
+                role="button"
+                tabIndex={0}
+                onKeyPress={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    setSelectedProject(project);
+                  }
+                }}>
+                {/* Card Image */}
+                <div className={styles.cardImage}>
+                  {project.image.startsWith("/") ||
+                  project.image.startsWith("http") ? (
+                    <img src={project.image} alt={project.title} />
+                  ) : (
+                    <div className={styles.emojiImage}>{project.image}</div>
+                  )}
+                  <div className={styles.imageOverlay}>
+                    <span className={styles.viewDetails}>
+                      <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor">
+                        <path
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          strokeWidth="2"
+                          d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"
+                        />
+                        <path
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          strokeWidth="2"
+                          d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"
+                        />
+                      </svg>
+                      View Details
+                    </span>
+                  </div>
+                </div>
+
                 {/* Card Header */}
                 <div className={styles.cardHeader}>
-                  <div className={styles.projectIcon}>{project.image}</div>
                   <div className={styles.projectStatus}>
                     <span
                       className={`${styles.statusBadge} ${
@@ -406,70 +429,16 @@ function Projects() {
                     ))}
                   </div>
 
-                  {/* Metrics */}
-                  <div className={styles.projectMetrics}>
-                    {Object.entries(project.metrics).map(([key, value]) => (
-                      <div key={key} className={styles.metricItem}>
-                        <div className={styles.metricValue}>{value}</div>
-                        <div className={styles.metricLabel}>{key}</div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Card Footer */}
-                <div className={styles.cardFooter}>
-                  {project.links.live && (
-                    <a
-                      href={project.links.live}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className={styles.projectLink}>
-                      <svg
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor">
-                        <path
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          strokeWidth="2"
-                          d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"
-                        />
-                      </svg>
-                      Live Site
-                    </a>
-                  )}
-                  {project.links.github && (
-                    <a
-                      href={project.links.github}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className={styles.projectLink}>
-                      <svg viewBox="0 0 24 24" fill="currentColor">
-                        <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
-                      </svg>
-                      GitHub
-                    </a>
-                  )}
-                  {project.links.demo && (
-                    <a
-                      href={project.links.demo}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className={styles.projectLink}>
-                      <svg
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor">
-                        <polygon
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          strokeWidth="2"
-                          points="5 3 19 12 5 21 5 3"
-                        />
-                      </svg>
-                      Demo
-                    </a>
+                  {/* Metrics - Only show if metrics exist */}
+                  {Object.keys(project.metrics).length > 0 && (
+                    <div className={styles.projectMetrics}>
+                      {Object.entries(project.metrics).map(([key, value]) => (
+                        <div key={key} className={styles.metricItem}>
+                          <div className={styles.metricValue}>{value}</div>
+                          <div className={styles.metricLabel}>{key}</div>
+                        </div>
+                      ))}
+                    </div>
                   )}
                 </div>
               </div>
@@ -482,6 +451,78 @@ function Projects() {
             </div>
           )}
         </div>
+        {/* MODAL - INI BAGIAN MODAL YANG MUNCUL SAAT CARD DIKLIK */}
+        {selectedProject && (
+          <div
+            className={styles.modalOverlay}
+            onClick={() => {
+              console.log("Closing modal");
+              setSelectedProject(null);
+            }}>
+            <div
+              className={styles.imageViewerModal}
+              onClick={(e) => e.stopPropagation()}>
+              {/* Close Button */}
+              <button
+                className={styles.modalClose}
+                onClick={() => setSelectedProject(null)}
+                aria-label="Close">
+                ✕
+              </button>
+
+              {/* Project Title */}
+              <div className={styles.imageViewerTitle}>
+                <h2>{selectedProject.title}</h2>
+                {/* <span
+                  className={`${styles.statusBadge} ${
+                    styles[selectedProject.status]
+                  }`}>
+                  {selectedProject.status === "completed"
+                    ? "✓ Completed"
+                    : "⏳ In Progress"}
+                </span> */}
+              </div>
+
+              {/* Large Image Display */}
+              <div
+                className={`${styles.imageViewerContent} ${
+                  isZoomed ? styles.zoomed : ""
+                }`}>
+                <div className={styles.imageWrapper}>
+                  {typeof selectedProject.image === "string" &&
+                  (selectedProject.image.startsWith("/") ||
+                    selectedProject.image.startsWith("http")) ? (
+                    <img
+                      ref={imageRef}
+                      src={selectedProject.image}
+                      alt={selectedProject.title}
+                      className={`${styles.viewerImage} ${
+                        isZoomed ? styles.zoomed : ""
+                      }`}
+                      onClick={handleClick}
+                      style={{ cursor: isZoomed ? "zoom-out" : "zoom-in" }}
+                    />
+                  ) : typeof selectedProject.image === "string" ? (
+                    <div className={styles.viewerEmoji}>
+                      {selectedProject.image}
+                    </div>
+                  ) : (
+                    <img
+                      ref={imageRef}
+                      src={selectedProject.image}
+                      alt={selectedProject.title}
+                      className={`${styles.viewerImage} ${
+                        isZoomed ? styles.zoomed : ""
+                      }`}
+                      onClick={handleClick}
+                      style={{ cursor: isZoomed ? "zoom-out" : "zoom-in" }}
+                    />
+                  )}
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
 
         {/* Project Stats */}
         <div className={styles.projectStats}>
