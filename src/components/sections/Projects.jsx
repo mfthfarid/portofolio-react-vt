@@ -74,6 +74,12 @@ function Projects() {
       title: "Growthly",
       description:
         "Sistem monitoring kesehatan anak untuk mencegah stunting dan meningkatkan kesehatan anak.",
+      detailDescription:
+        "Growthly adalah platform solusi kesehatan yang dirancang untuk membantu orang tua memantau tumbuh kembang anak serta mencegah stunting. Aplikasi ini menyediakan sistem pendukung keputusan untuk pemilihan makanan bergizi berdasarkan wilayah tinggal dan status gizi anak (usia, tinggi, dan berat badan)",
+      featuresText:
+        "Monitoring kondisi fisik anak, sistem rekomendasi makanan cerdas, dan direktori resep sehat.",
+      contribution:
+        "Dalam proyek bersama ini, saya bertanggung jawab penuh sebagai Fullstack Developer untuk sisi Mobile dan Backend. Saya membangun antarmuka pengguna yang responsif menggunakan React Native serta merancang arsitektur API yang efisien menggunakan Express.js",
       image: growthly,
       category: "mobile",
       tags: ["React Native", "Node.js & Express"],
@@ -82,12 +88,9 @@ function Projects() {
       year: "2025",
       status: "completed",
       features: [
-        "Video course hosting",
-        "Interactive quizzes",
-        "Certificate generation",
-        "Progress tracking",
-        "Discussion forums",
-        "Instructor dashboard",
+        "Monitoring kondisi fisik anak",
+        "Rekomendasi makanan",
+        "Resep makanan sehat",
       ],
       metrics: {
         // students: "15K+",
@@ -103,6 +106,12 @@ function Projects() {
       title: "Sistem Koperasi Digital",
       description:
         "Sistem pengelolaan internal dan pencatatan koperasi yang didesain untuk memudahkan pengelolaan koperasi.",
+      detailDescription:
+        "Sistem Koperasi Digital adalah platform manajemen keuangan terintegrasi yang dirancang untuk mendigitalisasi operasional kantor koperasi. Proyek ini hadir sebagai solusi atas kendala pengelolaan arsip fisik kwitansi, ketidaksinkronan pencatatan buku besar manual, serta ketidakefisienan dalam manajemen data anggota yang selama ini dilakukan secara konvensional",
+      featuresText:
+        "Pengajuan janji temu, fitur pengajuan peminjaman mandiri, serta dasbor riwayat pinjaman yang transparan",
+      contribution:
+        "Dalam proyek bersama ini, saya bertanggung jawab penuh dalam merancang dan mengembangkan seluruh fitur pada modul Anggota dan Sekretaris",
       image: koperasiAnnisaImg,
       category: "web",
       tags: ["Laravel", "MysQL"],
@@ -111,12 +120,10 @@ function Projects() {
       year: "2024",
       status: "completed",
       features: [
-        "Drag & drop builder",
-        "20+ customizable templates",
-        "SEO optimization tools",
-        "Custom domain support",
-        "Analytics integration",
-        "One-click deployment",
+        "Dashboard",
+        "Pengajuan janji temu",
+        "Pengajuan peminjaman mandiri",
+        "Riwayat pinjaman",
       ],
       metrics: {
         // users: "5K+",
@@ -133,6 +140,12 @@ function Projects() {
       title: "Si Kaspin",
       description:
         "Sistem Informasi Kasir Pintar untuk membantu penjual bahan baku bangunan berbasis android.",
+      detailDescription:
+        "Si Kaspin adalah platform kasir digital berbasis Android yang dirancang khusus untuk efisiensi transaksi di toko bangunan. Sistem ini mengusung konsep mobile-first bagi staf di lapangan agar dapat melakukan pencatatan penjualan secara langsung di lokasi stok barang, yang kemudian tersinkronisasi secara otomatis dengan panel admin berbasis web",
+      featuresText:
+        "Katalog produk, sistem keranjang belanja, dan modul pembayaran",
+      contribution:
+        "Dalam proyek bersama ini, saya berperan sebagai Front-end Android Developer. Fokus utama saya adalah memastikan aplikasi memiliki antarmuka yang intuitif dan responsif guna mendukung kecepatan operasional kasir di lingkungan kerja yang dinamis",
       image: kaspinImg,
       category: "mobile",
       tags: ["Laravel", "Flutter", "MySQL"],
@@ -140,14 +153,7 @@ function Projects() {
       duration: "4 bulan",
       year: "2023",
       status: "completed",
-      features: [
-        "Advanced property search",
-        "Interactive map view",
-        "Virtual 3D tours",
-        "Mortgage calculator",
-        "Agent profiles & messaging",
-        "Favorites & saved searches",
-      ],
+      features: ["Katalog produk", "Keranjang belanja", "Modul pembayaran"],
       metrics: {
         // listings: "5K+",
         // visitors: "50K/mo",
@@ -164,19 +170,23 @@ function Projects() {
       title: "Sistem Informasi Kasir Toko Klontong",
       description:
         "Platform kasir online berfitur lengkap dengan integrasi pembayaran, dasbor admin, dan implementasi Power BI.",
+      detailDescription:
+        "Proyek ini adalah sistem manajemen kasir berbasis web yang dirancang untuk mendigitalisasi operasional toko kelontong. Sistem ini mempermudah pemilik toko dalam mengelola stok inventaris, mencatat transaksi harian secara akurat, serta memantau kesehatan keuangan usaha melalui analisis data yang mendalam",
+      featuresText:
+        "Visualisasi Data dengan Power BI, pengelolaan barang, dan pengelolaan transaksi",
+      contribution:
+        "Dalam proyek ini, saya bertanggung jawab penuh dalam sisi visualisasi data dan Integrasi Sistem, dengan fokus pada penyajian data yang informatif bagi pengambilan keputusan pemilik toko",
       image: tokoFardaImg,
       category: "web",
-      tags: ["PHP", "MySQL", "Power BI"],
+      tags: ["PHP Native", "MySQL", "Power BI"],
       client: "Toko Farda.",
       duration: "4 bulan",
       year: "2023",
       status: "completed",
       features: [
-        "Otentikasi & otorisasi pengguna",
-        "Katalog produk dengan pencarian & filter",
-        "Sistem keranjang belanja & pembayaran",
-        "Pelacakan & riwayat pesanan",
-        "Dasbor admin dengan analisis",
+        "Dashboard dengan Power BI",
+        "Pengelolaan barang",
+        "Transaksi",
       ],
       metrics: {
         // users: "10K+",
@@ -519,6 +529,61 @@ function Projects() {
                     />
                   )}
                 </div>
+              </div>
+              <div className={styles.modalDeskripsi}>
+                <div className={styles.modalDescription}>
+                  <h3>Tentang Proyek</h3>
+                  <div className={styles.projectDetail}>
+                    <p>
+                      <strong>Deskripsi:</strong>{" "}
+                      {selectedProject.detailDescription}
+                    </p>
+                    {/* <p>
+                      <strong>Fitur Utama:</strong>{" "}
+                      {selectedProject.featuresText ||
+                        selectedProject.features.join(", ")}
+                    </p> */}
+                    <p>
+                      <strong>Kontribusi:</strong>{" "}
+                      {selectedProject.contribution}
+                    </p>
+                  </div>
+                </div>
+                <div className={styles.modalTechnologies}>
+                  <h3>Teknologi yang dipakai</h3>
+                  <div className={styles.techStack}>
+                    {selectedProject.tags.map((tag, index) => (
+                      <span key={index} className={styles.techTag}>
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+
+                <div className={styles.modalFeatures}>
+                  <h3>Fitur Utrama</h3>
+                  <ul>
+                    {selectedProject.features.map((feature, index) => (
+                      <li key={index}>{feature}</li>
+                    ))}
+                  </ul>
+                </div>
+
+                {Object.keys(selectedProject.metrics).length > 0 && (
+                  <div className={styles.modalMetrics}>
+                    <h3>Project Metrics</h3>
+                    <div className={styles.metricsGrid}>
+                      {Object.entries(selectedProject.metrics).map(
+                        ([key, value]) => (
+                          <div key={key} className={styles.metricCard}>
+                            <div className={styles.metricValue}>{value}</div>
+                            <div className={styles.metricLabel}>{key}</div>
+                          </div>
+                        )
+                      )}
+                    </div>
+                  </div>
+                )}
               </div>
             </div>
           </div>

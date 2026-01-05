@@ -68,6 +68,21 @@
   line-height: 1.6;
 }
 
+.projectDetail {
+  line-height: 1.8;
+  color: #4a5568;
+  font-size: 1rem;
+}
+
+.projectDetail p {
+  margin: 0.75rem 0;
+}
+
+.projectDetail strong {
+  color: #2d3748;
+  font-weight: 600;
+}
+
 /* Filter Section */
 .filterSection {
   display: flex;
@@ -2376,7 +2391,7 @@
   /* padding: 80px 32px 32px 32px; */
   padding: 2rem;
   animation: fadeIn 0.3s ease;
-  overflow-y: auto;
+  /* overflow-y: auto; */
 }
 
 @keyframes fadeIn {
@@ -2411,31 +2426,6 @@
     transform: translateY(0) scale(1);
   }
 }
-
-/* .modalClose {
-  position: absolute;
-  top: 1rem;
-  right: 1rem;
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  background: rgba(0, 0, 0, 0.5);
-  backdrop-filter: blur(10px);
-  border: none;
-  color: white;
-  font-size: 1.5rem;
-  cursor: pointer;
-  z-index: 9999999;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: all 0.3s ease;
-}
-
-.modalClose:hover {
-  background: rgba(0, 0, 0, 0.7);
-  transform: rotate(90deg);
-} */
 
 .modalHeader img {
   width: 100%;
@@ -2493,7 +2483,7 @@
 }
 
 .modalDescription {
-  margin-bottom: 2rem;
+  /* margin-bottom: 2rem; */
 }
 
 .modalDescription h3,
@@ -2514,7 +2504,7 @@
 }
 
 .modalTechnologies {
-  margin-bottom: 2rem;
+  /* margin-bottom: 2rem; */
 }
 
 .modalTechnologies .techStack {
@@ -2524,7 +2514,7 @@
 }
 
 .modalFeatures {
-  margin-bottom: 2rem;
+  /* margin-bottom: 2rem; */
 }
 
 .modalFeatures ul {
@@ -3156,14 +3146,28 @@
 
 /* Image Viewer Modal - Simplified for Image Focus */
 .imageViewerModal {
-  position: relative;
-  max-width: 1200px;
-  width: 100%;
-  background: rgba(255, 255, 255, 0.95);
+  background: white;
   border-radius: 20px;
-  overflow: hidden;
-  animation: zoomIn 0.4s ease;
-  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
+  max-width: 900px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto; /* <-- PINDAHKAN KE SINI */
+  position: relative;
+  animation: slideUp 0.4s ease;
+  margin: auto;
+  z-index: 100000000;
+  /* Tambahkan padding untuk memberi ruang di atas/bawah */
+  padding: 1rem 2rem;
+  box-sizing: border-box;
+}
+
+.modalDeskripsi {
+  /* padding: 2rem; */
+  padding-top: 20px;
+  padding-bottom: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
 }
 
 @keyframes zoomIn {
@@ -3179,7 +3183,7 @@
 
 .modalClose {
   position: absolute;
-  top: 0.5rem;
+  /* top: 0.5rem; */
   right: 1rem;
   width: 35px;
   height: 35px;
@@ -3208,7 +3212,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 0.5rem 2rem;
+  padding: 0.5rem 0rem;
   background: rgba(255, 255, 255, 0.9);
   border-bottom: 2px solid rgba(102, 126, 234, 0.1);
   gap: 1rem;
